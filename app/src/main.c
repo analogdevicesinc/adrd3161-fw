@@ -135,14 +135,14 @@ extern inline void cia402_impl_shutdown(struct cia402*) {
 }
 
 extern inline void cia402_impl_start(struct cia402*) {
-    tmc9660_set_param_retry(g_tmc9660, COMMUTATION_MODE, 5, 3);
+    // XXX openloop commutation:
+    // tmc9660_set_param_retry(g_tmc9660, COMMUTATION_MODE, 3, 3); // OPENLOOP_VOLTAGE
+    tmc9660_set_param_retry(g_tmc9660, COMMUTATION_MODE, 4, 3); // OPENLOOP_CURRENT
 }
 
 extern inline bool cia402_impl_is_started(struct cia402*) {
-    // Check if ABN is initialized. TODO: support for non-ABN setups
-    int val;
-    int ret = tmc9660_get_param(g_tmc9660, ABN_1_INIT_STATE, &val);
-    return ret == 0 && val == 3;
+    // XXX openloop commutation:
+    return true;
 }
 
 extern inline bool cia402_impl_halt() {
