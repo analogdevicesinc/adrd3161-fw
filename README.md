@@ -1,6 +1,6 @@
 # ADRD3161 Motor Control firmware
 
-Check out https://analogdevicesinc.github.io/documentation/solutions/reference-designs/adrd3161
+Check out https://analogdevicesinc.github.io/system-level/solutions/reference-designs/adrd3161-01z/
 
 Implements CANOpen CiA 402 communication for the ADRD3161 Motor Control module.
 
